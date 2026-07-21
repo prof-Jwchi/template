@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <title>표 태그 실습</title>
+    <style>
+      table,
+      th,
+      td {
+        border: 1px solid black;
+        border-collapse: collapse;
+      }
+      th,
+      td {
+        padding: 8px;
+      }
+    </style>
+  </head>
+  <body>
+    <table>
+      <caption>
+        월요일 수업 시간표
+      </caption>
+      <tr>
+        <th>교시</th>
+        <th>과목</th>
+        <th>강의실</th>
+      </tr>
+      <tr>
+        <td>1교시</td>
+        <td rowspan="2">HTML 기초</td>
+        <!-- 2행 병합 -->
+        <td>301호</td>
+      </tr>
+      <tr>
+        <td>2교시</td>
+        <!-- rowspan으로 병합됐으므로 이 행에는 과목 셀이 없음 -->
+        <td>301호</td>
+      </tr>
+      <tr>
+        <td>3교시</td>
+        <td colspan="2">점심 시간</td>
+        <!-- 2열 병합 -->
+      </tr>
+    </table>
+  </body>
+</html>
