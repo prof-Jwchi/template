@@ -1,0 +1,304 @@
+/* ===== 1. 디자인 토큰 (색·간격을 한 곳에서 관리) ===== */
+:root {
+  --ink: #16202e; /* 본문 잉크색 */
+  --ink-mute: #5a6675; /* 흐린 글자 */
+  --paper: #fcfbf9; /* 배경 */
+  --line: #dfdcd5; /* 구분선 */
+  --accent: #1f6b63; /* 강조 (딥 틸) */
+  --accent-bg: #eaf2f0; /* 강조 배경 */
+
+  --gap: 24px;
+  --wide: 1040px;
+
+  --mono: ui-monospace, "SFMono-Regular", "Consolas", monospace;
+}
+
+/* ===== 2. 기본 리셋 ===== */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Pretendard Variable", Pretendard, sans-serif;
+  font-size: 17px;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+}
+
+.wrap {
+  max-width: var(--wide);
+  margin: 0 auto;
+  padding: 0 var(--gap);
+}
+
+a {
+  color: inherit;
+}
+
+/* 키보드 접근성: 포커스가 반드시 보이게 */
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* ===== 3. 상단 내비게이션 ===== */
+.topbar {
+  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  background: var(--paper);
+  z-index: 10;
+}
+
+.topbar .wrap {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 68px;
+}
+
+.brand {
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+
+.nav {
+  display: flex;
+  gap: 28px;
+  font-size: 15px;
+}
+
+.nav a {
+  text-decoration: none;
+  color: var(--ink-mute);
+  padding-bottom: 2px;
+  border-bottom: 2px solid transparent;
+}
+
+.nav a:hover {
+  color: var(--ink);
+  border-bottom-color: var(--accent);
+}
+
+/* ===== 4. 히어로 (첫 화면) ===== */
+.hero {
+  padding: 96px 0 72px;
+  border-bottom: 1px solid var(--line);
+}
+
+.eyebrow {
+  font-family: var(--mono);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  margin-bottom: 20px;
+}
+
+.headline {
+  font-size: clamp(32px, 5.2vw, 56px);
+  line-height: 1.25;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  margin: 0 0 28px;
+  max-width: 17ch;
+}
+
+.identity {
+  font-size: 18px;
+  margin-bottom: 32px;
+}
+
+.identity strong {
+  font-size: 22px;
+  margin-right: 10px;
+}
+
+.identity span {
+  color: var(--ink-mute);
+}
+
+.intro {
+  max-width: 60ch;
+  color: var(--ink-mute);
+  margin: 0 0 36px;
+}
+
+/* 키워드 칩 */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.tags li {
+  font-family: var(--mono);
+  font-size: 13px;
+  padding: 5px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--ink-mute);
+}
+
+/* ===== 5. 경력 로그 (이 페이지의 시그니처) ===== */
+.record {
+  padding: 72px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.label {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  color: var(--ink-mute);
+  margin-bottom: 28px;
+}
+
+.log {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-left: 2px solid var(--line);
+}
+
+.log li {
+  position: relative;
+  padding: 0 0 26px 28px;
+}
+
+.log li::before {
+  content: "";
+  position: absolute;
+  left: -6px;
+  top: 12px;
+  width: 10px;
+  height: 10px;
+  background: var(--paper);
+  border: 2px solid var(--line);
+  border-radius: 50%;
+}
+
+/* 현재 상태만 강조 */
+.log li.now::before {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+.log .year {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--accent);
+  display: block;
+}
+
+.log .what {
+  font-weight: 600;
+}
+
+.log .where {
+  color: var(--ink-mute);
+  font-size: 15px;
+}
+
+/* ===== 6. 최근 소식 ===== */
+.news {
+  padding: 72px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.news ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.news li {
+  display: flex;
+  gap: 24px;
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+}
+
+.news li:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.news time {
+  font-family: var(--mono);
+  font-size: 14px;
+  color: var(--ink-mute);
+  flex-shrink: 0;
+}
+
+/* ===== 7. 바로가기 카드 ===== */
+.links {
+  padding: 72px 0 96px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.card {
+  display: block;
+  text-decoration: none;
+  padding: 28px 24px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: #fff;
+}
+
+.card:hover {
+  border-color: var(--accent);
+  background: var(--accent-bg);
+}
+
+.card h3 {
+  margin: 0 0 8px;
+  font-size: 18px;
+}
+
+.card p {
+  margin: 0;
+  font-size: 15px;
+  color: var(--ink-mute);
+  line-height: 1.6;
+}
+
+/* ===== 8. 푸터 ===== */
+footer {
+  border-top: 1px solid var(--line);
+  padding: 32px 0;
+  font-size: 14px;
+  color: var(--ink-mute);
+}
+
+footer .wrap {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* ===== 9. 모바일 대응 ===== */
+@media (max-width: 640px) {
+  .nav {
+    gap: 16px;
+    font-size: 14px;
+  }
+  .hero {
+    padding: 56px 0 48px;
+  }
+  .news li {
+    flex-direction: column;
+    gap: 4px;
+  }
+}

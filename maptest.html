@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>네이버 지도 임베드</title>
+    <script>
+      window.navermap_authFailure = function () {
+        console.log("네이버 지도 인증 실패");
+      };
+    </script>
+    <script
+      type="text/javascript"
+      src="https://oapi.map.naver.com/openapi/v3/maps.js?ncpKeyId=ur9gsh9tr5"
+    ></script>
+    <style>
+      @font-face {
+        font-family: "Gunhamimalmunteuyeot";
+        src: url("https://cdn.jsdelivr.net/gh/Project-Noonnu/2607131613@gfcgunhamitalks/gfcgunhamitalks/GFCGunhamiTalks.woff2")
+          format("woff2");
+        font-weight: 400;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "YuhanKimberlyPureunsoop";
+        src: url("https://cdn.jsdelivr.net/gh/Project-Noonnu/2607101517@font-2/font-2/font-2-700.woff2")
+          format("woff2");
+        font-weight: 700;
+        font-display: swap;
+      }
+      ul.upside {
+        display: flex;
+        justify-content: space-around;
+        list-style: none;
+        flex-gap: 3px;
+        flex-wrap: wrap;
+        gap: 15px;
+      }
+      li {
+        color: rgb(97, 5, 5);
+        font-size: 10px;
+        line-height: 1.8;
+        height: 30px;
+        list-style: none; /* 불릿 제거 */
+        text-align: center;
+      }
+
+      .container {
+        width: 90%;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+        font-family: "Gunhamimalmunteuyeot";
+      }
+      .container div {
+        text-align: left;
+      }
+      .center {
+        display: flex;
+        justify-content: flex-start; /* space-around → flex-start */
+        gap: 24px;
+        align-items: flex-start;
+      }
+      .center ul {
+        margin: 0;
+        padding-left: 20px;
+        font-family: "YuhanKimberlyPureunsoop";
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <ul class="upside">
+        <li>정원치 홈</li>
+        <li>
+          <ul class="upside">
+            <li>자기소개</li>
+            <li>연구</li>
+            <li>저서</li>
+            <li>연락처</li>
+          </ul>
+        </li>
+      </ul>
+    </header>
+    <div class="container">
+      <div>주소 : 경기도 광명시 오리로 904 한국폴리텍대학 광명캠퍼스</div>
+      <div class="center">
+        <div id="map" style="width: 300px; height: 200px"></div>
+        <div>
+          <ul>
+            <li>전화번호 : 02-0000-1122</li>
+            <li>이메일 : info@korea.ac.kr</li>
+            <li>웹사이트 : https://www.korea.ac.kr</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <script>
+      var targetPosition = new naver.maps.LatLng(37.477291, 126.862581);
+
+      var map = new naver.maps.Map("map", {
+        center: targetPosition,
+        zoom: 16,
+      });
+
+      new naver.maps.Marker({
+        position: targetPosition,
+        map: map,
+      });
+    </script>
+  </body>
+</html>
