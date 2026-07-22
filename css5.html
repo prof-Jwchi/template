@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      .one {
+        width: 100%;
+        height: 500px;
+        background-color: blue;
+        position: relative;
+      }
+      .two {
+        width: 200px;
+        height: 200px;
+        position: absolute;
+        top: 20px;
+        background-color: rgb(191, 121, 121);
+        z-index: -100;
+      }
+      .three {
+        width: 200px;
+        height: 200px;
+        background-color: green;
+        position: absolute;
+        top: 40px;
+        z-index: -200;
+      }
+      .four {
+        width: 200px;
+        height: 200px;
+        background-color: yellow;
+        position: absolute;
+        z-index: -300;
+        top: 60px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="one">
+      <div class="two"></div>
+      <div class="three"></div>
+      <div class="four"></div>
+    </div>
+  </body>
+</html>
